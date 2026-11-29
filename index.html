@@ -90,9 +90,11 @@
   .card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.25s}
   .card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
   .card.hide{display:none}
-  .thumb{height:150px;position:relative;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);overflow:hidden}
+  .thumb{height:190px;position:relative;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);overflow:hidden}
   .thumb svg{position:absolute;inset:0;width:100%;height:100%}
-  .tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.95);color:var(--navy);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s}
+  .card:hover .thumb img{transform:scale(1.04)}
+  .tag{position:absolute;bottom:12px;left:12px;box-shadow:0 2px 8px rgba(0,0,0,.18);background:rgba(255,255,255,.95);color:var(--navy);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
   .card-body{padding:24px;display:flex;flex-direction:column;flex:1}
   .card h3{font-size:19px;color:var(--navy);margin-bottom:8px}
   .card p{color:var(--muted);font-size:15px;flex:1}
@@ -316,52 +318,31 @@ const NAV = "&navContentPaneEnabled=false"; // hides the "< 2 of 7 >" page navig
 const projects = [
   {cat:"sales", tag:"Sales", title:"Executive Sales Summary",
    desc:"Total revenue, growth trends and the key drivers behind sales performance, in one executive view.",
-   url:PBI+"eyJrIjoiMDgxNDA0ZmUtMTBjYy00OTQ1LTkwMmQtMDkyNTA2OWIwNzViIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=6598127f64dae10c5a63", art:"bars"},
-  {cat:"sales", tag:"Profitability", title:"Profitability Analysis",
-   desc:"Gross margins, cost drivers and profitability trends by product and customer.",
-   url:PBI+"eyJrIjoiMDczNmI4ZjItODdjMi00N2VjLTlkZDAtNDVlOWY1MGUxYThlIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=6f29f2b78dc0d43e3505", art:"line"},
-  {cat:"sales", tag:"Commercial", title:"Channel & Customer Analysis",
-   desc:"Revenue and margin by sales channel and customer group, showing where growth is coming from.",
-   url:PBI+"eyJrIjoiNGQ0Nzk4NWItNWJmMC00YzMwLWIzYzAtMzAyN2I2NDE1NzViIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=915530e03410abcec089", art:"donut"},
-  {cat:"sales", tag:"Commercial", title:"Customer Performance",
-   desc:"Customer-level revenue, growth and contribution, highlighting key accounts and at-risk customers.",
-   url:PBI+"eyJrIjoiNGQ0Nzk4NWItNWJmMC00YzMwLWIzYzAtMzAyN2I2NDE1NzViIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=f7dace033cb987730a50", art:"line"},
-  {cat:"sales", tag:"Commercial", title:"Product Ranking Scorecard",
-   desc:"Products ranked on revenue, growth and margin, to spot the winners and the lines that need attention.",
-   url:PBI+"eyJrIjoiNGQ0Nzk4NWItNWJmMC00YzMwLWIzYzAtMzAyN2I2NDE1NzViIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=bab176667a730e053950", art:"hbars"},
+   url:PBI+"eyJrIjoiMDgxNDA0ZmUtMTBjYy00OTQ1LTkwMmQtMDkyNTA2OWIwNzViIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=6598127f64dae10c5a63", art:"bars", img:"images/executive-sales-summary.jpg"},
   {cat:"sales", tag:"Commercial", title:"Net Sales Excl. Intercompany",
    desc:"Net sales with intercompany transactions removed, bridged step by step to show what moved the result.",
-   url:PBI+"eyJrIjoiODQ5MjIxMmQtZmZhZC00YWE0LWEyNDEtMTY1YThhZDcyMTAwIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=ecaf844e58880c776294", art:"waterfall"},
+   url:PBI+"eyJrIjoiODQ5MjIxMmQtZmZhZC00YWE0LWEyNDEtMTY1YThhZDcyMTAwIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=ecaf844e58880c776294", art:"waterfall", img:"images/net-sales-excl-intercompany.jpg"},
   {cat:"sales", tag:"Geospatial", title:"Geospatial Revenue Analysis",
    desc:"Regional revenue distribution, highlighting where growth opportunities sit across territories.",
-   url:PBI+"eyJrIjoiMDBmYWFiMTItMmZlNC00ZGY5LTg4NDAtYThmNDk5NTQ2ZGEyIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=a561138270a961de78b8", art:"map"},
+   url:PBI+"eyJrIjoiMDBmYWFiMTItMmZlNC00ZGY5LTg4NDAtYThmNDk5NTQ2ZGEyIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=a561138270a961de78b8", art:"map", img:"images/geospatial-revenue-analysis.jpg"},
   {cat:"finance", tag:"Finance", title:"P&L Performance",
    desc:"Revenue, gross profit, operating profit and PBT against prior month or budget, with a P&L waterfall, PBT bridge and executive insights.",
-   url:PBI+"eyJrIjoiODQ5MjIxMmQtZmZhZC00YWE0LWEyNDEtMTY1YThhZDcyMTAwIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=29eca38cd183e9c9d325", art:"waterfall"},
-  {cat:"finance", tag:"Finance", title:"Balance Sheet Analysis",
-   desc:"Assets, liabilities and equity over time, with the key ratios behind the company's financial position.",
-   url:PBI+"eyJrIjoiNGQ0Nzk4NWItNWJmMC00YzMwLWIzYzAtMzAyN2I2NDE1NzViIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=c138cc2a9eb0e429596e", art:"donut"},
+   url:PBI+"eyJrIjoiODQ5MjIxMmQtZmZhZC00YWE0LWEyNDEtMTY1YThhZDcyMTAwIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=29eca38cd183e9c9d325", art:"waterfall", img:"images/pl-performance.jpg"},
   {cat:"finance", tag:"Finance", title:"Balance Sheet & Financial Position",
    desc:"Statement of financial position comparing current and prior periods across asset and liability groups.",
-   url:PBI+"eyJrIjoiODQ5MjIxMmQtZmZhZC00YWE0LWEyNDEtMTY1YThhZDcyMTAwIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=a752fc4bc357e735b9a2", art:"area"},
+   url:PBI+"eyJrIjoiODQ5MjIxMmQtZmZhZC00YWE0LWEyNDEtMTY1YThhZDcyMTAwIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=a752fc4bc357e735b9a2", art:"area", img:"images/balance-sheet-financial-position.jpg"},
   {cat:"finance", tag:"Finance", title:"Cash Flow Statement",
    desc:"Cash inflows and outflows, liquidity trends and overall financial health.",
-   url:PBI+"eyJrIjoiYTAzMGEwMTMtOTkzMS00ZTEyLTg3ZTEtMWJjZWExZWJkNjhmIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=ReportSection40c760ce682e0fd6a3b7", art:"waterfall"},
-  {cat:"cost", tag:"Cost Control", title:"Expenses Variance Analysis",
-   desc:"Operating expenses against budget and prior period, pinpointing the cost lines driving the variance.",
-   url:PBI+"eyJrIjoiODQ5MjIxMmQtZmZhZC00YWE0LWEyNDEtMTY1YThhZDcyMTAwIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=8e3d98e22260a802a499", art:"hbars"},
+   url:PBI+"eyJrIjoiYTAzMGEwMTMtOTkzMS00ZTEyLTg3ZTEtMWJjZWExZWJkNjhmIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=ReportSection40c760ce682e0fd6a3b7", art:"waterfall", img:"images/cash-flow-statement.jpg"},
   {cat:"cost", tag:"Cost Control", title:"Cost Center Spend Analysis",
-   desc:"Historical spend against targets and budgets to drive effective cost control.",
-   url:PBI+"eyJrIjoiNzEwZDBmZjUtMTc1ZC00NWQyLThkZjgtZmZkMDNlZTEwOGI0IiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=595f8a7c84c08c9f9484", art:"hbars"},
+   desc:"Actual vs budget SG&A by month, cost element and cost centre, with YTD variance tracking.",
+   url:PBI+"eyJrIjoiNzEwZDBmZjUtMTc1ZC00NWQyLThkZjgtZmZkMDNlZTEwOGI0IiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=595f8a7c84c08c9f9484", art:"hbars", img:"images/cost-center-spend-analysis.jpg"},
   {cat:"cost", tag:"Cost Control", title:"Departmental Cost Trend",
    desc:"Granular cost-centre trends, actuals vs budget and clear areas for cost optimisation.",
-   url:PBI+"eyJrIjoiNzEwZDBmZjUtMTc1ZC00NWQyLThkZjgtZmZkMDNlZTEwOGI0IiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=969851f082ccb831b1dd", art:"area"},
-  {cat:"board", tag:"Board", title:"Board Insights",
-   desc:"Profitability, operational efficiency and revenue distribution KPIs for board-level strategy.",
-   url:PBI+"eyJrIjoiZmNhZTE1ODItNDVlMC00YjM3LWEwMzYtZjMxMDM3ZWMyMGQxIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=25c63a7106b290415371", art:"kpi"},
+   url:PBI+"eyJrIjoiNzEwZDBmZjUtMTc1ZC00NWQyLThkZjgtZmZkMDNlZTEwOGI0IiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=969851f082ccb831b1dd", art:"area", img:"images/departmental-cost-trend.jpg"},
   {cat:"board", tag:"Commentary", title:"Analyst Notes & Commentary",
-   desc:"Qualitative context alongside the numbers, explaining the story behind the performance.",
-   url:PBI+"eyJrIjoiZjFhYmM1MDQtMGRhZi00ODM2LWJkYjctZDQ2YjY4ZjA1ZmUyIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=9bd44ce347cc4f3202a4", art:"notes"}
+   desc:"Commercial performance overview: the story behind the numbers, from regional momentum to product mix and outlook.",
+   url:PBI+"eyJrIjoiZjFhYmM1MDQtMGRhZi00ODM2LWJkYjctZDQ2YjY4ZjA1ZmUyIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=9bd44ce347cc4f3202a4", art:"notes", img:"images/analyst-notes-commentary.jpg"}
 ];
 
 const O="#F28C38", W="rgba(255,255,255,.85)", F="rgba(255,255,255,.25)";
@@ -380,7 +361,7 @@ const arts = {
 const grid = document.getElementById("grid");
 grid.innerHTML = projects.map((p,i)=>`
   <article class="card reveal" data-cat="${p.cat}">
-    <div class="thumb"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${arts[p.art]}</svg><span class="tag">${p.tag}</span></div>
+    <div class="thumb">${p.img?`<img src="${p.img}" alt="${p.title} dashboard" loading="lazy">`:`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${arts[p.art]}</svg>`}<span class="tag">${p.tag}</span></div>
     <div class="card-body">
       <h3>${p.title}</h3>
       <p>${p.desc}</p>
