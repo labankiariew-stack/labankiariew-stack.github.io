@@ -107,6 +107,7 @@
   /* Training */
   .train{display:grid;grid-template-columns:.95fr 1.05fr;gap:32px;align-items:start}
   .course{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .course-img{display:block;width:100%;aspect-ratio:751/466;object-fit:cover;border-bottom:3px solid var(--orange)}
   .course-top{background:radial-gradient(500px 220px at 100% 0%,rgba(242,140,56,.35),transparent 65%),linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;padding:32px}
   .badge{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
   .course-top h3{font-size:26px;margin:16px 0 10px}
@@ -138,6 +139,13 @@
   .inhouse{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--bg);border:1px dashed #cfcfe0;border-radius:14px;padding:18px 20px}
   .inhouse p{font-size:14.5px;color:var(--muted)}
   .inhouse strong{color:var(--navy)}
+  .model{display:grid;grid-template-columns:1.15fr .85fr;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .model-img{background:var(--bg);display:flex;align-items:center;padding:24px;border-right:1px solid var(--line)}
+  .model-img img{width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(30,28,80,.10);background:#fff}
+  .model-body{padding:32px}
+  .model-body h3{font-size:24px;color:var(--navy);margin:14px 0 10px}
+  .model-body p{color:var(--muted);font-size:15.5px;margin-bottom:18px}
+  .model-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
   .btn-navy{background:var(--navy);color:#fff}
   .btn-navy:hover{background:var(--navy-2)}
   .btn-outline{border-color:var(--navy);color:var(--navy)}
@@ -182,7 +190,8 @@
     .services,.grid{grid-template-columns:repeat(2,1fr)}
     .steps{grid-template-columns:repeat(2,1fr)}
     .cta{padding:44px 32px}
-    .train{grid-template-columns:1fr}
+    .train,.model{grid-template-columns:1fr}
+    .model-img{border-right:0;border-bottom:1px solid var(--line)}
   }
   @media (max-width:680px){
     .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
@@ -305,6 +314,7 @@
     <div class="train">
       <!-- Course card -->
       <article class="course reveal">
+        <img class="course-img" src="images/powerbi-course.jpg" alt="Power BI for Business &amp; Data Professionals course banner" loading="lazy">
         <div class="course-top">
           <span class="badge">Flagship course</span>
           <h3>Power BI for Business &amp; Data Professionals</h3>
@@ -366,6 +376,28 @@
         </div>
       </div>
     </div>
+
+    <!-- Templates & models -->
+    <h3 class="reveal" style="color:var(--navy);font-size:22px;margin:64px 0 20px">Templates &amp; financial models</h3>
+    <article class="model reveal">
+      <div class="model-img"><img src="images/fmcg-budget-model.jpg" alt="FMCG budget model dashboard in Excel" loading="lazy"></div>
+      <div class="model-body">
+        <span class="badge" style="background:var(--green)">Excel model</span>
+        <h3>FMCG Annual Budget Model</h3>
+        <p>A full monthly budget for a manufacturing / FMCG business, driven entirely from inputs. Change a price, volume or exchange rate and the P&amp;L, balance sheet and cash flow update instantly.</p>
+        <ul class="outcomes">
+          <li>Sales by product × region, pricing, trade discounts &amp; seasonality</li>
+          <li>Raw material price forecasts with USD→KES conversion and bill of materials</li>
+          <li>Production plan, stock cover and cost per case</li>
+          <li>Overheads, monthly P&amp;L, balance sheet and cash flow</li>
+          <li>Funding requirement: peak overdraft and the month it hits</li>
+        </ul>
+        <div class="model-actions">
+          <a href="files/FMCG_Budget_Model_FY2027.xlsx" download class="btn btn-primary">Download sample (.xlsx)</a>
+          <a href="https://wa.me/254729341229?text=Hi%20Laban%2C%20I%27m%20interested%20in%20a%20budget%20model%20customised%20for%20my%20business." target="_blank" rel="noopener" class="btn btn-outline">Get it customised</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
