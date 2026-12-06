@@ -297,6 +297,7 @@
       <button class="chip" data-f="finance">Financial Statements</button>
       <button class="chip" data-f="cost">Cost Management</button>
       <button class="chip" data-f="board">Board &amp; Strategy</button>
+      <button class="chip" data-f="ops">Operations &amp; Inventory</button>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -473,7 +474,10 @@ const projects = [
    url:PBI+"eyJrIjoiNzEwZDBmZjUtMTc1ZC00NWQyLThkZjgtZmZkMDNlZTEwOGI0IiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=969851f082ccb831b1dd", art:"area", img:"images/departmental-cost-trend.jpg"},
   {cat:"board", tag:"Commentary", title:"Analyst Notes & Commentary",
    desc:"Commercial performance overview: the story behind the numbers, from regional momentum to product mix and outlook.",
-   url:PBI+"eyJrIjoiZjFhYmM1MDQtMGRhZi00ODM2LWJkYjctZDQ2YjY4ZjA1ZmUyIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=9bd44ce347cc4f3202a4", art:"notes", img:"images/analyst-notes-commentary.jpg"}
+   url:PBI+"eyJrIjoiZjFhYmM1MDQtMGRhZi00ODM2LWJkYjctZDQ2YjY4ZjA1ZmUyIiwidCI6IjAzOGM2ZmJiLTE5NjQtNDFkMS04NjlkLTI5MDY0ZDgxYzE1MiJ9&pageName=9bd44ce347cc4f3202a4", art:"notes", img:"images/analyst-notes-commentary.jpg"},
+  {cat:"ops", tag:"Inventory", title:"Inventory Dashboard: Silos & Flat Warehouses",
+   desc:"Stock against storage capacity for each silo and flat store, with utilisation, balance headroom, reorder points and upper caps flagged so teams can act before a stock-out or overfill.",
+   url:"https://pink-grouse-480583.hostingersite.com/course/inventory-dashboards/", linkLabel:"View course ↗", preview:"images/inventory-dashboard-silos.jpg", img:"images/inventory-dashboard-silos.jpg"}
 ];
 
 const O="#F28C38", W="rgba(255,255,255,.85)", F="rgba(255,255,255,.25)";
@@ -498,7 +502,7 @@ grid.innerHTML = projects.map((p,i)=>`
       <p>${p.desc}</p>
       <div class="card-actions">
         <button class="link-btn" onclick="openModal(${i})">Preview</button>
-        <a class="link-btn solid" href="${p.url+NAV}" target="_blank" rel="noopener">Open live ↗</a>
+        <a class="link-btn solid" href="${p.preview?p.url:p.url+NAV}" target="_blank" rel="noopener">${p.linkLabel||"Open live ↗"}</a>
       </div>
     </div>
   </article>`).join("");
@@ -513,10 +517,12 @@ const modal=document.getElementById("modal"), frame=document.getElementById("mFr
 function openModal(i){
   const p=projects[i];
   document.getElementById("mTitle").textContent=p.title;
-  document.getElementById("mOpen").href=p.url+NAV;
-  frame.src=p.url+NAV; modal.classList.add("open"); document.body.style.overflow="hidden";
+  const live=p.preview?p.url:p.url+NAV, mOpen=document.getElementById("mOpen");
+  mOpen.href=live; mOpen.textContent=p.linkLabel||"Open full screen ↗";
+  if(p.preview){ frame.removeAttribute("src"); frame.srcdoc=`<body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#fff"><img src="${new URL(p.preview,location.href).href}" alt="${p.title}" style="max-width:100%;max-height:100%;object-fit:contain"></body>`; }
+  else { frame.removeAttribute("srcdoc"); frame.src=live; } modal.classList.add("open"); document.body.style.overflow="hidden";
 }
-function closeModal(){ modal.classList.remove("open"); frame.src="about:blank"; document.body.style.overflow=""; }
+function closeModal(){ modal.classList.remove("open"); frame.removeAttribute("srcdoc"); frame.src="about:blank"; document.body.style.overflow=""; }
 modal.addEventListener("click", e=>{ if(e.target===modal) closeModal(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
 document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
