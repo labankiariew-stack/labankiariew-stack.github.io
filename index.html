@@ -107,16 +107,14 @@
 
   /* Companies worked with */
   section.clients{padding:44px 0;background:linear-gradient(180deg,#F3F4F6,#E6E8EB);border-bottom:1px solid #D3D6DB}
-  .clients-h{text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7180;margin-bottom:22px}
+  .clients-h{text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:22px}
   .logos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
   .logo{margin:0;background:#fff;border:1px solid #C9CDD3;border-radius:14px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(60,66,80,.06);transition:.25s}
-  .logo img{height:62px;width:100%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:.25s}
-  .logo figcaption{font-size:12px;font-weight:600;color:#6B7180;text-align:center;line-height:1.3}
+  .logo img{height:62px;width:100%;object-fit:contain}
+  .logo figcaption{font-size:12px;font-weight:600;color:var(--navy);text-align:center;line-height:1.3}
   .logo:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(60,66,80,.12)}
-  .logo:hover img{filter:none;opacity:1}
   @media (max-width:960px){.logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media (max-width:680px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (hover:none){.logo img{filter:none;opacity:1}}
   /* Business Cardiologist */
   .sub-h{color:var(--navy);font-size:20px;margin-bottom:14px}
   .ecg{width:100%;height:70px;margin:-18px 0 36px;display:block}
@@ -151,9 +149,10 @@
   #portfolio .thumb{background:linear-gradient(135deg,#E4E6EA,#B9BEC6);border-bottom:1px solid #C3C7CE}
   #portfolio .tag{background:linear-gradient(180deg,#FAFAFB,#D9DCE1);color:#3A3F4A;border:1px solid #BFC4CB}
   #portfolio .chip{background:linear-gradient(180deg,#FFFFFF,#E7E9EC);border-color:#C3C7CE}
-  #portfolio .chip.active{background:linear-gradient(180deg,#8C929C,#5F6570);border-color:#5F6570;color:#fff}
-  #portfolio .link-btn.solid{background:linear-gradient(180deg,#8C929C,#5F6570);border-color:#5F6570}
-  #portfolio .link-btn.solid:hover{background:linear-gradient(180deg,#7A808A,#4E535D)}
+  #portfolio .chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  #portfolio .link-btn.solid{background:var(--navy);border-color:var(--navy);color:#fff}
+  #portfolio .link-btn.solid:hover{background:var(--navy-2)}
+  #portfolio .link-btn:not(.solid){border-color:var(--navy);color:var(--navy)}
   /* Training (compact) */
   section.slim{padding:56px 0}
   .badge{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
